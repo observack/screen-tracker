@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Screen Tracker",
+  "version": "2.0",
+  "description": "Sends the current site and playing video to Screen Tracker on this Mac. Nothing goes anywhere else.",
+  "incognito": "not_allowed",
+  "minimum_chrome_version": "111",
+  "permissions": ["tabs", "scripting", "favicon"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "all_frames": true, "run_at": "document_idle" }
+  ]
+}

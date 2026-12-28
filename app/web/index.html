@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Tracker</title>
+<link rel="icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg hidden><defs>
+  <symbol id="i-day" viewBox="0 0 20 20"><path d="M3 5.5h9M3 10h14M7 14.5h7"/></symbol>
+  <symbol id="i-trends" viewBox="0 0 20 20"><path d="M4 16v-5M10 16V4M16 16V8"/></symbol>
+  <symbol id="i-videos" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M8.5 7.6v4.8l4-2.4z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.2l2.8 1.7"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 20 20"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></symbol>
+</defs></svg>
+<aside>
+  <h1><img src="/icon.png" alt="" width="26" height="26">Screen Tracker</h1>
+  <nav aria-label="Views">
+    <a href="#day"><svg><use href="#i-day"/></svg>Day</a>
+    <a href="#trends"><svg><use href="#i-trends"/></svg>Trends</a>
+    <a href="#videos"><svg><use href="#i-videos"/></svg>Videos</a>
+    <a href="#history"><svg><use href="#i-history"/></svg>History</a>
+    <a href="#settings"><svg><use href="#i-settings"/></svg>Settings</a>
+  </nav>
+  <div class="recorder"><span id="state" role="status"></span><button id="pause">Pause</button></div>
+</aside>
+<main>
+  <p id="demo" class="note" hidden>Preview with made-up data. None of this is real activity.</p>
+  <p id="problem" class="note" hidden></p>
+  <div class="top">
+    <h2 id="title"></h2>
+    <div id="dates">
+      <span id="range" class="seg"><button data-days="7">7 days</button><button data-days="30">30 days</button></span>
+      <button id="today">Today</button>
+      <button id="prev" class="icon" aria-label="Earlier"><svg><use href="#i-prev"/></svg></button>
+      <input type="date" id="date" aria-label="Date">
+      <button id="next" class="icon" aria-label="Later"><svg><use href="#i-next"/></svg></button>
+    </div>
+    <input type="search" id="search" placeholder="Search everything recorded" aria-label="Search history" hidden>
+  </div>
+  <div id="view"></div>
+  <div id="settings" hidden>
+    <section><h3>Recording</h3>
+      <label class="row"><span>Stop counting after no activity for</span>
+        <select data-setting="idle_minutes"><option value="1">1 minute</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select></label>
+      <div class="row"><span>Browser extension<small id="video-check"></small></span><span id="ext"></span></div>
+      <label class="row"><span>Window titles<small>Shows which file or chat was open. macOS asks for Accessibility access.</small></span>
+        <input type="checkbox" data-setting="window_titles"></label>
+      <label class="row"><span>Safari pages and YouTube<small>Includes private windows, because Safari doesn't say which ones are private. Video time is estimated.</small></span>
+        <input type="checkbox" data-setting="safari"></label>
+    </section>
+    <section><h3>Import watch history</h3>
+      <label class="row"><span>YouTube<small id="youtube-status" role="status">watch-history.json from Google Takeout</small></span><input type="file" id="youtube" accept=".json"></label>
+      <label class="row"><span>Netflix<small id="netflix-status" role="status">NetflixViewingHistory.csv from Netflix account settings</small></span><input type="file" id="netflix" accept=".csv"></label>
+    </section>
+    <section><h3>Your data</h3>
+      <p class="quiet">Saved only on this Mac, in the ScreenTracker folder in your home folder.</p>
+      <div class="actions"><a class="button" href="/api/export.csv" download>Export as CSV</a>
+        <button id="delete-day" class="danger">Delete one day</button><button id="delete-all" class="danger">Delete everything</button></div>
+    </section>
+  </div>
+</main>
+<dialog id="panel" aria-labelledby="panel-name"></dialog>
+<div id="tip" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
